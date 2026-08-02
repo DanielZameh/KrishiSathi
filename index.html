@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KrishiSathi - AI-Powered Digital Backbone for Nepal's Farmers. Smart Agriculture, Fintech, Climate Resilience & Education for Digital Nepal.">
+<meta name="keywords" content="Nepal, Agriculture, AI, Smart Farming, Fintech, Digital Nepal, KrishiSathi">
+<meta name="author" content="KrishiSathi Team - Build Nepal 2026">
+<title>KrishiSathi | Digital Backbone for Nepal's Farmers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #14b8a6;
+  --secondary: #f59e0b;
+  --secondary-dark: #d97706;
+  --accent: #dc2626;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --nepal-green: #006a4e;
+  --nepal-red: #dc143c;
+  --mountain-blue: #1e3a5f;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ========== NAVIGATION ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+  padding: 0 1.5rem;
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  background: rgba(13, 148, 136, 0.1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.45);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.btn-icon:hover {
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 100px 1.5rem 60px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ecfdf5 0%, #f0fdfa 40%, #fefce8 100%);
+}
+
+[data-theme="dark"] .hero {
+  background: linear-gradient(160deg, #0f172a 0%, #134e4a 50%, #1e293b 100%);
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--primary) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, var(--secondary) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--primary-dark);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(13, 148, 136, 0.2);
+}
+
+[data-theme="dark"] .hero-badge {
+  color: var(--primary-light);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-preview {
+  background: var(--bg-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  width: 100%;
+  max-width: 480px;
+  transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+  transition: transform 0.5s ease;
+}
+
+.dashboard-preview:hover {
+  transform: perspective(1000px) rotateY(-2deg) rotateX(1deg);
+}
+
+.preview-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: white;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.preview-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+
+.preview-body {
+  padding: 1.25rem;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.preview-card {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+}
+
+.preview-card h4 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.preview-card .val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.preview-chart {
+  height: 120px;
+  background: linear-gradient(180deg, rgba(13,148,136,0.15), transparent);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0.5rem;
+}
+
+.bar {
+  width: 18px;
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-radius: 4px 4px 0 0;
+  transition: height 0.8s ease;
+}
+
+/* ========== SECTIONS COMMON ========== */
+section {
+  padding: 5rem 1.5rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--primary);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* ========== PROBLEM SECTION ========== */
+.problem {
+  background: var(--bg-card);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.problem-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.problem-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.problem-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.problem-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.problem-stat {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ========== SOLUTION SECTION ========== */
+.solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.solution-content h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.solution-content p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.solution-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.solution-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.solution-list .check {
+  width: 24px;
+  height: 24px;
+  background: rgba(13, 148, 136, 0.15);
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.solution-visual {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-radius: 20px;
+  padding: 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-visual::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+}
+
+.arch-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.arch-num {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.arch-text strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.arch-text span {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* ========== FEATURES ========== */
+.features {
+  background: var(--bg-card);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.05));
+  color: var(--primary);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--primary);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ========== DASHBOARD SECTION ========== */
+.dashboard-section {
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(13,148,136,0.04) 100%);
+}
+
+.dashboard-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab-btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.dashboard-panel {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.dashboard-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.dash-card.col-3 { grid-column: span 3; }
+.dash-card.col-4 { grid-column: span 4; }
+.dash-card.col-6 { grid-column: span 6; }
+.dash-card.col-8 { grid-column: span 8; }
+.dash-card.col-12 { grid-column: span 12; }
+
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.dash-card-header h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dash-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.dash-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.dash-change.up { color: var(--success); }
+.dash-change.down { color: var(--danger); }
+
+.crop-list {
+  list-style: none;
+}
+
+.crop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.crop-item:last-child { border-bottom: none; }
+
+.crop-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.crop-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(13,148,136,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.crop-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.crop-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.crop-status {
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-good { background: rgba(22,163,74,0.15); color: var(--success); }
+.status-warn { background: rgba(234,179,8,0.15); color: var(--warning); }
+.status-alert { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+/* AI Advisor */
+.ai-chat {
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+}
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.message {
+  max-width: 85%;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.message.bot {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message.user {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ai-input-row input {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.ai-input-row input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+}
+
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.quick-prompt {
+  padding: 0.4rem 0.9rem;
+  background: rgba(13,148,136,0.08);
+  border: 1px solid rgba(13,148,136,0.2);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  color: var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.quick-prompt:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Market Table */
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.market-table th,
+.market-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.market-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.market-table td {
+  font-size: 0.95rem;
+}
+
+.price-up { color: var(--success); font-weight: 600; }
+.price-down { color: var(--danger); font-weight: 600; }
+
+/* Finance Calculator */
+.calc-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+}
+
+.calc-result {
+  background: linear-gradient(135deg, rgba(13,148,136,0.1), rgba(13,148,136,0.05));
+  border: 1px solid rgba(13,148,136,0.25);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.calc-result .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.calc-result .amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* Learning Hub */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.course-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.course-img {
+  height: 120px;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+}
+
+.course-body {
+  padding: 1.25rem;
+}
+
+.course-body h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.course-body p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ========== IMPACT SECTION ========== */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.impact-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.impact-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.impact-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.impact-story {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-radius: 20px;
+  padding: 2.5rem;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.impact-story h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.impact-story p {
+  opacity: 0.9;
+  line-height: 1.7;
+}
+
+/* ========== TEAM / ABOUT ========== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  font-weight: 700;
+}
+
+.team-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.team-role {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.team-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ========== TECH STACK ========== */
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.tech-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--mountain-blue);
+  color: #e2e8f0;
+  padding: 4rem 1.5rem 2rem;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  color: white;
+}
+
+.footer-brand p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--primary-light);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-cta { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { display: none; }
+  .solution-grid { grid-template-columns: 1fr; }
+  .impact-story { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .dash-card.col-3, .dash-card.col-4 { grid-column: span 6; }
+  .dash-card.col-6, .dash-card.col-8 { grid-column: span 12; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  .dash-card.col-3, .dash-card.col-4, .dash-card.col-6 { grid-column: span 12; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 3.5rem 1.25rem; }
+}
+
+/* ========== UTILITIES ========== */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* Loading animation for AI */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 0.5rem 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Nepal flag inspired accent */
+.nepal-accent {
+  background: linear-gradient(90deg, var(--nepal-red), var(--nepal-green));
+  height: 4px;
+  width: 100%;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  z-index: 1001;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  transform: translateY(120%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 360px;
+}
+
+.toast.show {
+  transform: translateY(0);
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.info { border-left: 4px solid var(--info); }
+
+/* Chart container */
+.chart-container {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}
+
+/* Alert cards */
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.alert-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.alert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.alert-icon.rain { background: rgba(59,130,246,0.15); color: var(--info); }
+.alert-icon.heat { background: rgba(234,179,8,0.15); color: var(--warning); }
+.alert-icon.pest { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+.alert-content h5 {
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+.alert-content p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Language specific */
+.lang-ne {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+/* Print styles for submission */
+@media print {
+  .navbar, .mobile-toggle, .btn-icon, .toast { display: none !important; }
+  body { background: white; color: black; }
+  section { padding: 1.5rem 0; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="nepal-accent"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      <div class="logo-icon">🌾</div>
+      <span>KrishiSathi</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#problem" data-i18n="nav_problem">Problem</a></li>
+      <li><a href="#solution" data-i18n="nav_solution">Solution</a></li>
+      <li><a href="#features" data-i18n="nav_features">Features</a></li>
+      <li><a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="#impact" data-i18n="nav_impact">Impact</a></li>
+      <li><a href="#team" data-i18n="nav_team">Team</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="btn-icon" id="langToggle" title="Toggle language">ने</button>
+      <a href="#dashboard" class="btn btn-primary" data-i18n="nav_try">Try Demo</a>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🇳🇵</span>
+        <span data-i18n="hero_badge">Built for Digital Nepal 2026</span>
+      </div>
+      <h1 data-i18n="hero_title">
+        The Complete Digital Backbone for <span>Nepal's Farmers</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        KrishiSathi unifies AI crop intelligence, real-time market access, micro-finance, climate alerts and skill training into one platform designed for Nepal's terraced hills, monsoon risks and rural realities.
+      </p>
+      <div class="hero-cta">
+        <a href="#dashboard" class="btn btn-primary" data-i18n="hero_cta1">Launch Live Demo</a>
+        <a href="#solution" class="btn btn-secondary" data-i18n="hero_cta2">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value">60%+</div>
+          <div class="stat-label" data-i18n="stat1">of Nepal in agriculture</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">2.7M</div>
+          <div class="stat-label" data-i18n="stat2">smallholder farmers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">40%</div>
+          <div class="stat-label" data-i18n="stat3">post-harvest loss reduction target</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <span style="font-weight:600;">KrishiSathi Dashboard</span>
+          <div class="preview-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="preview-body">
+          <div class="preview-grid">
+            <div class="preview-card">
+              <h4 data-i18n="preview_yield">Expected Yield</h4>
+              <div class="val">4.2 t/ha</div>
+            </div>
+            <div class="preview-card">
+              <h4 data-i18n="preview_price">Market Price</h4>
+              <div class="val">₹ 48/kg</div>
+            </div>
+            <div class="preview-card">
+              <h4 data-i18n="preview_risk">Climate Risk</h4>
+              <div class="val" style="color:var(--warning);">Medium</div>
+            </div>
+            <div class="preview-card">
+              <h4 data-i18n="preview_loan">Loan Score</h4>
+              <div class="val" style="color:var(--success);">A-</div>
+            </div>
+          </div>
+          <div class="preview-chart">
+            <div class="bar" style="height:45%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:85%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="problem_badge">The Challenge</div>
+      <h2 data-i18n="problem_title">Nepal's Farmers Face Systemic Barriers</h2>
+      <p data-i18n="problem_desc">Despite being the backbone of the economy, smallholder farmers operate with fragmented information, limited market power, climate vulnerability and almost no formal financial access.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📉</div>
+        <h3 data-i18n="p1_title">Low Productivity & Knowledge Gap</h3>
+        <p data-i18n="p1_desc">Average cereal yields remain far below regional peers. Extension services reach fewer than 20% of farmers with timely, location-specific advice.</p>
+        <div class="problem-stat">~2.8 t/ha</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" data-i18n="p1_stat">avg rice yield vs 4.5+ in peers</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🌧️</div>
+        <h3 data-i18n="p2_title">Climate & Disaster Vulnerability</h3>
+        <p data-i18n="p2_desc">Monsoon variability, flash floods, landslides and rising temperatures destroy livelihoods every year. Early warning systems are weak at village level.</p>
+        <div class="problem-stat">30%+</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" data-i18n="p2_stat">crop loss in bad monsoon years</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🏪</div>
+        <h3 data-i18n="p3_title">Broken Market Linkages</h3>
+        <p data-i18n="p3_desc">Farmers sell to middlemen at low prices. Lack of price transparency, storage and logistics keeps them trapped in poverty cycles.</p>
+        <div class="problem-stat">40-60%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" data-i18n="p3_stat">value captured by intermediaries</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💳</div>
+        <h3 data-i18n="p4_title">Financial Exclusion</h3>
+        <p data-i18n="p4_desc">Most smallholders lack collateral, credit history or formal identity documents required by banks. Informal lenders charge 30-60% interest.</p>
+        <div class="problem-stat">&lt;15%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" data-i18n="p4_stat">farmers with formal credit access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="sol_badge">Our Solution</div>
+      <h2 data-i18n="sol_title">One Platform. Five Integrated Pillars.</h2>
+      <p data-i18n="sol_desc">KrishiSathi is not another app. It is the digital public infrastructure layer for rural Nepal — designed to work offline-first, on low-end phones, in Nepali and English.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-content">
+        <h3 data-i18n="sol_h3">From Fragmented Tools to Unified Intelligence</h3>
+        <p data-i18n="sol_p">We combine satellite data, local weather stations, market APIs, AI models trained on Nepali crop varieties, and simple mobile interfaces so every farmer — even those with basic feature phones via USSD/SMS fallback — can make better decisions.</p>
+        <ul class="solution-list">
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <strong data-i18n="sol_li1">Hyper-local AI recommendations</strong>
+              <span style="display:block;color:var(--text-muted);font-size:0.9rem;" data-i18n="sol_li1d">Soil type, altitude, variety & monsoon forecasts considered</span>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <strong data-i18n="sol_li2">Transparent market price board</strong>
+              <span style="display:block;color:var(--text-muted);font-size:0.9rem;" data-i18n="sol_li2d">Daily mandi prices from Kalimati, Pokhara, Biratnagar & more</span>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <strong data-i18n="sol_li3">Digital credit scoring</strong>
+              <span style="display:block;color:var(--text-muted);font-size:0.9rem;" data-i18n="sol_li3d">Using farm activity data instead of traditional collateral</span>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <strong data-i18n="sol_li4">Climate early-warning + action</strong>
+              <span style="display:block;color:var(--text-muted);font-size:0.9rem;" data-i18n="sol_li4d">Alerts + recommended protective actions in local language</span>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <strong data-i18n="sol_li5">Bite-sized skill videos & modules</strong>
+              <span style="display:block;color:var(--text-muted);font-size:0.9rem;" data-i18n="sol_li5d">Designed for low-literacy users with heavy use of icons & audio</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="solution-visual">
+        <div class="arch-item">
+          <div class="arch-num">1</div>
+          <div class="arch-text">
+            <strong data-i18n="arch1">Data Layer</strong>
+            <span data-i18n="arch1d">Satellite • Weather • Market APIs • Farmer input</span>
+          </div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-num">2</div>
+          <div class="arch-text">
+            <strong data-i18n="arch2">Intelligence Engine</strong>
+            <span data-i18n="arch2d">Crop models • Risk scoring • Price forecasting</span>
+          </div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-num">3</div>
+          <div class="arch-text">
+            <strong data-i18n="arch3">Delivery Channels</strong>
+            <span data-i18n="arch3d">PWA • SMS/USSD • Voice IVR • Field agents</span>
+          </div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-num">4</div>
+          <div class="arch-text">
+            <strong data-i18n="arch4">Action Layer</strong>
+            <span data-i18n="arch4d">Advisory • Market matching • Credit • Learning</span>
+          </div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-num">5</div>
+          <div class="arch-text">
+            <strong data-i18n="arch5">Impact Loop</strong>
+            <span data-i18n="arch5d">Feedback • Yield data • Continuous model improvement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="feat_badge">Core Capabilities</div>
+      <h2 data-i18n="feat_title">Everything a Nepali Farmer Needs in One Place</h2>
+      <p data-i18n="feat_desc">Six tightly integrated modules that turn data into daily decisions and income.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3 data-i18n="f1_title">AI Crop Advisor</h3>
+        <p data-i18n="f1_desc">Ask questions in Nepali or English. Get variety recommendations, sowing windows, fertilizer schedules and pest diagnosis based on your exact location and soil.</p>
+        <div class="feature-tags">
+          <span class="tag">NLP</span>
+          <span class="tag">Local Models</span>
+          <span class="tag">Offline Capable</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 data-i18n="f2_title">Live Market Board</h3>
+        <p data-i18n="f2_desc">Daily wholesale and retail prices from major mandis. Price trends, demand signals and direct buyer matching to cut out exploitative middlemen.</p>
+        <div class="feature-tags">
+          <span class="tag">Real-time</span>
+          <span class="tag">Price Alerts</span>
+          <span class="tag">Buyer Network</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3 data-i18n="f3_title">Micro-Finance Engine</h3>
+        <p data-i18n="f3_desc">Digital credit score built from farm activity, not land title. Instant loan eligibility, insurance products and savings tools designed for seasonal cash flows.</p>
+        <div class="feature-tags">
+          <span class="tag">Alt-data Scoring</span>
+          <span class="tag">Insurance</span>
+          <span class="tag">BNPL for Inputs</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⛈️</div>
+        <h3 data-i18n="f4_title">Climate Sentinel</h3>
+        <p data-i18n="f4_desc">Hyper-local rainfall, temperature and landslide risk forecasts. Actionable SMS alerts with what to do in the next 24-72 hours.</p>
+        <div class="feature-tags">
+          <span class="tag">Early Warning</span>
+          <span class="tag">SMS Alerts</span>
+          <span class="tag">Risk Maps</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3 data-i18n="f5_title">Learning Hub</h3>
+        <p data-i18n="f5_desc">Short video lessons, audio guides and interactive quizzes on modern techniques, organic methods, post-harvest handling and business skills.</p>
+        <div class="feature-tags">
+          <span class="tag">Low-literacy UX</span>
+          <span class="tag">Audio First</span>
+          <span class="tag">Certificates</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3 data-i18n="f6_title">Digital Identity & Trust</h3>
+        <p data-i18n="f6_desc">Secure farmer profiles linked to national ID where available. Verified yield history builds trust with buyers, lenders and government schemes.</p>
+        <div class="feature-tags">
+          <span class="tag">Privacy First</span>
+          <span class="tag">Verifiable Claims</span>
+          <span class="tag">Scheme Matching</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="dash_badge">Live Prototype</div>
+      <h2 data-i18n="dash_title">Experience the Farmer Dashboard</h2>
+      <p data-i18n="dash_desc">Fully interactive demo. Switch tabs, ask the AI, calculate loans, explore market prices — this is what a farmer in Kavre or Chitwan would see.</p>
+    </div>
+
+    <div class="dashboard-tabs">
+      <button class="tab-btn active" data-tab="overview" data-i18n="tab_overview">Overview</button>
+      <button class="tab-btn" data-tab="ai" data-i18n="tab_ai">AI Advisor</button>
+      <button class="tab-btn" data-tab="market" data-i18n="tab_market">Market Prices</button>
+      <button class="tab-btn" data-tab="finance" data-i18n="tab_finance">Finance Tools</button>
+      <button class="tab-btn" data-tab="alerts" data-i18n="tab_alerts">Climate Alerts</button>
+      <button class="tab-btn" data-tab="learn" data-i18n="tab_learn">Learning Hub</button>
+    </div>
+
+    <!-- OVERVIEW PANEL -->
+    <div class="dashboard-panel active" id="panel-overview">
+      <div class="dash-grid">
+        <div class="dash-card col-3">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_yield">Season Yield Forecast</h4>
+          </div>
+          <div class="dash-value">4.18 <span style="font-size:1rem;font-weight:500;">t/ha</span></div>
+          <div class="dash-change up">↑ 12% vs last season</div>
+        </div>
+        <div class="dash-card col-3">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_income">Est. Net Income</h4>
+          </div>
+          <div class="dash-value">₹ 1.85L</div>
+          <div class="dash-change up">↑ ₹24k with better timing</div>
+        </div>
+        <div class="dash-card col-3">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_risk">Climate Risk Index</h4>
+          </div>
+          <div class="dash-value" style="color:var(--warning);">42</div>
+          <div class="dash-change" style="color:var(--warning);">Moderate — watch rainfall</div>
+        </div>
+        <div class="dash-card col-3">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_score">Credit Score</h4>
+          </div>
+          <div class="dash-value" style="color:var(--success);">782</div>
+          <div class="dash-change up">Eligible for ₹1.2L loan</div>
+        </div>
+
+        <div class="dash-card col-8">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_crops">My Active Crops</h4>
+            <button class="btn btn-secondary" style="padding:0.4rem 0.9rem;font-size:0.8rem;" onclick="showToast('Crop addition flow would open here', 'info')">+ Add Crop</button>
+          </div>
+          <ul class="crop-list">
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">🌾</div>
+                <div>
+                  <div class="crop-name">Basmati Rice (Kavre)</div>
+                  <div class="crop-meta">Transplanted 18 days ago • 1.2 ha</div>
+                </div>
+              </div>
+              <span class="crop-status status-good">Healthy</span>
+            </li>
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">🥔</div>
+                <div>
+                  <div class="crop-name">Potato (Local Red)</div>
+                  <div class="crop-meta">Sowed 42 days ago • 0.4 ha</div>
+                </div>
+              </div>
+              <span class="crop-status status-warn">Needs irrigation</span>
+            </li>
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">🌽</div>
+                <div>
+                  <div class="crop-name">Maize (Hybrid)</div>
+                  <div class="crop-meta">Vegetative stage • 0.8 ha</div>
+                </div>
+              </div>
+              <span class="crop-status status-good">On track</span>
+            </li>
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">🍅</div>
+                <div>
+                  <div class="crop-name">Tomato (Open Field)</div>
+                  <div class="crop-meta">Flowering • 0.15 ha</div>
+                </div>
+              </div>
+              <span class="crop-status status-alert">Pest alert active</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="dash-card col-4">
+          <div class="dash-card-header">
+            <h4 data-i18n="d_yield_trend">Yield Trend (t/ha)</h4>
+          </div>
+          <div class="chart-container">
+            <canvas id="yieldChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ADVISOR PANEL -->
+    <div class="dashboard-panel" id="panel-ai">
+      <div class="dash-card col-12" style="max-width:900px;margin:0 auto;">
+        <div class="dash-card-header">
+          <h4 data-i18n="ai_title">🌾 KrishiSathi AI Advisor</h4>
+          <span style="font-size:0.8rem;color:var(--text-muted);">Powered by local crop models + LLM</span>
+        </div>
+        <div class="ai-chat">
+          <div class="ai-messages" id="aiMessages">
+            <div class="message bot">
+              <strong>Namaste!</strong> I am your KrishiSathi advisor. Ask me about crops, pests, fertilizer, sowing time, or market strategy. I understand both English and नेपाली.
+            </div>
+          </div>
+          <div class="ai-input-row">
+            <input type="text" id="aiInput" placeholder="Ask about rice varieties for Kavre mid-hills..." data-i18n-placeholder="ai_placeholder">
+            <button class="btn btn-primary" onclick="sendAIMessage()">Send</button>
+          </div>
+          <div class="quick-prompts">
+            <button class="quick-prompt" onclick="quickAsk('Best rice variety for mid-hills of Kavre this season?')">Best rice for Kavre?</button>
+            <button class="quick-prompt" onclick="quickAsk('My tomato leaves have yellow spots. What should I do?')">Tomato yellow spots?</button>
+            <button class="quick-prompt" onclick="quickAsk('When should I apply urea for maize in Chitwan?')">Maize urea timing?</button>
+            <button class="quick-prompt" onclick="quickAsk('Current potato price in Kalimati and forecast?')">Potato price forecast?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKET PANEL -->
+    <div class="dashboard-panel" id="panel-market">
+      <div class="dash-grid">
+        <div class="dash-card col-12">
+          <div class="dash-card-header">
+            <h4 data-i18n="market_title">Today's Wholesale Prices (Major Mandis)</h4>
+            <span style="font-size:0.8rem;color:var(--text-muted);" id="marketUpdateTime">Updated 07:40 AM NPT</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="market-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_crop">Crop</th>
+                  <th data-i18n="th_kalimati">Kalimati</th>
+                  <th data-i18n="th_pokhara">Pokhara</th>
+                  <th data-i18n="th_biratnagar">Biratnagar</th>
+                  <th data-i18n="th_change">24h Change</th>
+                  <th data-i18n="th_trend">7-day Trend</th>
+                </tr>
+              </thead>
+              <tbody id="marketBody">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-card col-6">
+          <div class="dash-card-header">
+            <h4 data-i18n="price_chart_title">Rice Price Trend (₹/kg)</h4>
+          </div>
+          <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+          </div>
+        </div>
+        <div class="dash-card col-6">
+          <div class="dash-card-header">
+            <h4 data-i18n="demand_title">Demand Signals</h4>
+          </div>
+          <ul class="crop-list">
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">📈</div>
+                <div>
+                  <div class="crop-name">Tomato — High Demand</div>
+                  <div class="crop-meta">Hotels & exporters buying aggressively</div>
+                </div>
+              </div>
+              <span class="crop-status status-good">+18%</span>
+            </li>
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">📉</div>
+                <div>
+                  <div class="crop-name">Cauliflower — Oversupply</div>
+                  <div class="crop-meta">Consider storage or processing</div>
+                </div>
+              </div>
+              <span class="crop-status status-warn">-11%</span>
+            </li>
+            <li class="crop-item">
+              <div class="crop-info">
+                <div class="crop-icon">🔥</div>
+                <div>
+                  <div class="crop-name">Ginger — Export Push</div>
+                  <div class="crop-meta">Indian buyers active this week</div>
+                </div>
+              </div>
+              <span class="crop-status status-good">+9%</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCE PANEL -->
+    <div class="dashboard-panel" id="panel-finance">
+      <div class="dash-grid">
+        <div class="dash-card col-6">
+          <div class="dash-card-header">
+            <h4 data-i18n="loan_title">Micro-Loan Calculator</h4>
+          </div>
+          <div class="calc-form">
+            <div class="form-group">
+              <label data-i18n="loan_amount">Loan Amount (NPR)</label>
+              <input type="number" id="loanAmount" value="80000" min="10000" max="500000" step="5000">
+            </div>
+            <div class="form-group">
+              <label data-i18n="loan_tenure">Tenure (months)</label>
+              <select id="loanTenure">
+                <option value="6">6 months</option>
+                <option value="9">9 months</option>
+                <option value="12" selected>12 months</option>
+                <option value="18">18 months</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="loan_purpose">Purpose</label>
+              <select id="loanPurpose">
+                <option value="inputs">Seeds & Fertilizer</option>
+                <option value="equipment">Small Equipment</option>
+                <option value="irrigation">Irrigation</option>
+                <option value="storage">Storage / Warehouse</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="calculateLoan()" data-i18n="loan_calc">Calculate EMI</button>
+            <div class="calc-result" id="loanResult">
+              <div class="label" data-i18n="loan_emi">Estimated Monthly EMI</div>
+              <div class="amount" id="emiValue">₹ 7,420</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;" id="loanNote">
+                Interest ~14.5% p.a. • Based on your credit score 782
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card col-6">
+          <div class="dash-card-header">
+            <h4 data-i18n="score_title">Your Digital Credit Profile</h4>
+          </div>
+          <div style="text-align:center;padding:1rem 0;">
+            <div style="font-size:3.5rem;font-weight:900;color:var(--success);line-height:1;">782</div>
+            <div style="font-size:1rem;color:var(--text-muted);margin-bottom:1.5rem;">Excellent • Top 18% of farmers</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:left;">
+              <div style="background:var(--bg);padding:1rem;border-radius:10px;">
+                <div style="font-size:0.8rem;color:var(--text-muted);">Farm Activity</div>
+                <div style="font-weight:700;">92/100</div>
+              </div>
+              <div style="background:var(--bg);padding:1rem;border-radius:10px;">
+                <div style="font-size:0.8rem;color:var(--text-muted);">Repayment History</div>
+                <div style="font-weight:700;">88/100</div>
+              </div>
+              <div style="background:var(--bg);padding:1rem;border-radius:10px;">
+                <div style="font-size:0.8rem;color:var(--text-muted);">Yield Consistency</div>
+                <div style="font-weight:700;">85/100</div>
+              </div>
+              <div style="background:var(--bg);padding:1rem;border-radius:10px;">
+                <div style="font-size:0.8rem;color:var(--text-muted);">Market Linkage</div>
+                <div style="font-weight:700;">79/100</div>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-3" style="width:100%;" onclick="showToast('Loan application flow would start here. In production this connects to partner MFIs and banks.', 'info')" data-i18n="apply_loan">Apply for Loan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERTS PANEL -->
+    <div class="dashboard-panel" id="panel-alerts">
+      <div class="dash-grid">
+        <div class="dash-card col-8">
+          <div class="dash-card-header">
+            <h4 data-i18n="alerts_title">Active Climate & Pest Alerts</h4>
+          </div>
+          <div class="alert-list">
+            <div class="alert-item">
+              <div class="alert-icon rain">🌧️</div>
+              <div class="alert-content">
+                <h5>Heavy Rainfall Warning — Kavre District</h5>
+                <p>Expected 80-110 mm in next 48 hours. Risk of waterlogging in low-lying paddy fields. Action: Ensure drainage channels are clear. Delay any fertilizer application.</p>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon pest">🐛</div>
+              <div class="alert-content">
+                <h5>Tomato Leaf Curl Virus Risk Rising</h5>
+                <p>Whitefly populations increasing in mid-hills. Inspect undersides of leaves. Recommended: Neem-based spray + yellow sticky traps. Avoid broad-spectrum insecticides.</p>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon heat">🌡️</div>
+              <div class="alert-content">
+                <h5>High Daytime Temperature — Terai Belt</h5>
+                <p>Max temperature 36-38°C for next 3 days. Maize and vegetable stress possible. Increase irrigation frequency in early morning or late evening.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card col-4">
+          <div class="dash-card-header">
+            <h4 data-i18n="weather_title">7-Day Outlook (Kavre)</h4>
+          </div>
+          <div class="chart-container" style="height:280px;">
+            <canvas id="weatherChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEARNING PANEL -->
+    <div class="dashboard-panel" id="panel-learn">
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-img">🌱</div>
+          <div class="course-body">
+            <h4>Modern Rice Cultivation</h4>
+            <p>System of Rice Intensification adapted for mid-hills of Nepal.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            <div class="progress-text">65% complete • 4 of 7 modules</div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">🐛</div>
+          <div class="course-body">
+            <h4>Integrated Pest Management</h4>
+            <p>Identify, monitor and control major pests without overusing chemicals.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+            <div class="progress-text">30% complete • 2 of 6 modules</div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">📦</div>
+          <div class="course-body">
+            <h4>Post-Harvest & Storage</h4>
+            <p>Reduce losses with proper drying, grading and low-cost storage methods.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-text">Not started • 5 modules</div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">💼</div>
+          <div class="course-body">
+            <h4>Farm as a Business</h4>
+            <p>Record keeping, costing, marketing and simple financial planning.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+            <div class="progress-text">10% complete • 1 of 8 modules</div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">💧</div>
+          <div class="course-body">
+            <h4>Water-Smart Farming</h4>
+            <p>Efficient irrigation, mulching and drought-resilient practices for changing climate.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-text">Not started • 6 modules</div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-img">🌿</div>
+          <div class="course-body">
+            <h4>Organic & Safe Produce</h4>
+            <p>Transition pathways, certification basics and premium market access.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+            <div class="progress-text">45% complete • 3 of 5 modules</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="impact_badge">Projected Impact</div>
+      <h2 data-i18n="impact_title">Measuring What Matters for Nepal</h2>
+      <p data-i18n="impact_desc">We design for scale and sustainability from day one. These are conservative projections based on similar platforms in South Asia and local pilot assumptions.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-value">250k+</div>
+        <div class="impact-label" data-i18n="imp1">Farmers reached in 3 years</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-value">18-25%</div>
+        <div class="impact-label" data-i18n="imp2">Average income increase</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-value">30%</div>
+        <div class="impact-label" data-i18n="imp3">Reduction in post-harvest loss</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-value">₹180Cr+</div>
+        <div class="impact-label" data-i18n="imp4">Additional farmer income unlocked</div>
+      </div>
+    </div>
+    <div class="impact-story">
+      <div>
+        <h3 data-i18n="story_title">Aligned with Digital Nepal Framework</h3>
+        <p data-i18n="story_p">KrishiSathi directly supports the Government of Nepal's Digital Nepal Framework pillars — agriculture, education, and financial inclusion. It turns national policy into village-level action by giving every farmer a practical digital tool that works even with intermittent connectivity and basic smartphones.</p>
+      </div>
+      <div>
+        <h3 data-i18n="story_title2">Built for Sustainability</h3>
+        <p data-i18n="story_p2">Revenue model combines freemium farmer access, premium buyer/aggregator tools, credit facilitation fees, and government/NGO partnerships. The goal is a self-sustaining digital public good for rural Nepal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="features" id="team">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">The Team</div>
+      <h2>Built by Youth for Nepal's Future</h2>
+      <p>Multidisciplinary student team passionate about technology that creates real impact in rural communities.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">A</div>
+        <h4>Team Lead</h4>
+        <div class="team-role">Product & Strategy</div>
+        <p>Vision, problem research, stakeholder mapping and overall product direction.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">B</div>
+        <h4>Full-Stack Engineer</h4>
+        <div class="team-role">Architecture & Frontend</div>
+        <p>Platform architecture, interactive dashboard, PWA capabilities and UI systems.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">C</div>
+        <h4>AI / Data</h4>
+        <div class="team-role">Intelligence Layer</div>
+        <p>Crop models, recommendation engine, risk scoring and data pipelines.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">D</div>
+        <h4>Design & Research</h4>
+        <div class="team-role">UX & Field Insights</div>
+        <p>User research with farmers, low-literacy design and Nepali language experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Technology</div>
+      <h2>Modern, Lightweight & Offline-Ready</h2>
+      <p>Chosen for speed of development, low device requirements and future extensibility.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-badge">📱 Progressive Web App</div>
+      <div class="tech-badge">⚡ Vanilla JS + Modern CSS</div>
+      <div class="tech-badge">📊 Chart.js</div>
+      <div class="tech-badge">🌐 Offline-first design</div>
+      <div class="tech-badge">🗣️ Nepali + English i18n</div>
+      <div class="tech-badge">🔐 Privacy-by-design</div>
+      <div class="tech-badge">📡 SMS / USSD fallback ready</div>
+      <div class="tech-badge">🛰️ Satellite + Weather APIs</div>
+      <div class="tech-badge">🤖 AI Recommendation Engine</div>
+      <div class="tech-badge">💳 Digital Credit Scoring</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🌾 KrishiSathi</h3>
+      <p>The digital backbone for Nepal's farmers. Built with purpose for Digital Nepal. Submitted to Build Nepal 2026 Hackathon.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#dashboard">Live Demo</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#solution">How it Works</a></li>
+        <li><a href="#impact">Impact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">GitHub Repository</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API Concepts</a></li>
+        <li><a href="#">Pitch Deck</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hackathon</h4>
+      <ul>
+        <li><a href="#">Build Nepal 2026</a></li>
+        <li><a href="#">Mid-Valley International College</a></li>
+        <li><a href="#">Devpost Submission</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 KrishiSathi Team • Built for Build Nepal Hackathon</div>
+    <div>Theme: Build for Nepal. Digital Nepal.</div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== THEME TOGGLE ==========
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+function setTheme(theme) {
+  html.setAttribute('data-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('ks-theme', theme);
+}
+
+themeToggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme') || 'light';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Load saved theme
+const savedTheme = localStorage.getItem('ks-theme') || 'light';
+setTheme(savedTheme);
+
+// ========== LANGUAGE TOGGLE ==========
+const translations = {
+  en: {
+    nav_problem: "Problem",
+    nav_solution: "Solution",
+    nav_features: "Features",
+    nav_dashboard: "Dashboard",
+    nav_impact: "Impact",
+    nav_team: "Team",
+    nav_try: "Try Demo",
+    hero_badge: "Built for Digital Nepal 2026",
+    hero_title: "The Complete Digital Backbone for <span>Nepal's Farmers</span>",
+    hero_desc: "KrishiSathi unifies AI crop intelligence, real-time market access, micro-finance, climate alerts and skill training into one platform designed for Nepal's terraced hills, monsoon risks and rural realities.",
+    hero_cta1: "Launch Live Demo",
+    hero_cta2: "See How It Works",
+    stat1: "of Nepal in agriculture",
+    stat2: "smallholder farmers",
+    stat3: "post-harvest loss reduction target",
+    problem_badge: "The Challenge",
+    problem_title: "Nepal's Farmers Face Systemic Barriers",
+    problem_desc: "Despite being the backbone of the economy, smallholder farmers operate with fragmented information, limited market power, climate vulnerability and almost no formal financial access.",
+    // Add more as needed - key ones covered for demo
+  },
+  ne: {
+    nav_problem: "समस्या",
+    nav_solution: "समाधान",
+    nav_features: "विशेषताहरू",
+    nav_dashboard: "ड्यासबोर्ड",
+    nav_impact: "प्रभाव",
+    nav_team: "टोली",
+    nav_try: "डेमो प्रयास गर्नुहोस्",
+    hero_badge: "डिजिटल नेपाल २०२६ को लागि निर्मित",
+    hero_title: "नेपालका किसानहरूको लागि पूर्ण डिजिटल आधारभूत संरचना",
+    hero_desc: "कृषिसाथीले एआई फसल बुद्धिमत्ता, वास्तविक-समय बजार पहुँच, सूक्ष्म वित्त, जलवायु अलर्ट र सीप तालिमलाई एक प्लेटफर्ममा एकीकृत गर्दछ जुन नेपालका टेरेस पहाड, मनसुन जोखिम र ग्रामीण वास्तविकताहरूको लागि डिजाइन गरिएको हो।",
+    hero_cta1: "लाइभ डेमो सुरु गर्नुहोस्",
+    hero_cta2: "कसरी काम गर्छ हेर्नुहोस्",
+    stat1: "नेपाल कृषिमा",
+    stat2: "साना किसानहरू",
+    stat3: "फसल कटानी पछिको नोक्सानी घटाउने लक्ष्य",
+    problem_badge: "चुनौती",
+    problem_title: "नेपालका किसानहरू प्रणालीगत बाधाहरूको सामना गर्छन्",
+    problem_desc: "अर्थतन्त्रको मेरुदण्ड भए तापनि साना किसानहरू विखंडित जानकारी, सीमित बजार शक्ति, जलवायु संवेदनशीलता र लगभग कुनै औपचारिक वित्तीय पहुँच बिना काम गर्छन्।",
+  }
+};
+
+let currentLang = localStorage.getItem('ks-lang') || 'en';
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('ks-lang', lang);
+  document.getElementById('langToggle').textContent = lang === 'en' ? 'ने' : 'EN';
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  
+  // Update placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (translations[lang] && translations[lang][key]) {
+      el.placeholder = translations[lang][key];
+    }
+  });
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  applyLanguage(currentLang === 'en' ? 'ne' : 'en');
+});
+
+applyLanguage(currentLang);
+
+// ========== MOBILE NAV ==========
+document.getElementById('mobileToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ========== SCROLL PROGRESS ==========
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  document.getElementById('scrollProgress').style.width = progress + '%';
+  
+  // Navbar shadow on scroll
+  const nav = document.getElementById('navbar');
+  if (scrollTop > 20) {
+    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// ========== TAB SWITCHING ==========
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dashboard-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.getAttribute('data-tab');
+    document.getElementById('panel-' + tab).classList.add('active');
+    
+    // Re-init charts if needed when tab becomes visible
+    if (tab === 'overview') initYieldChart();
+    if (tab === 'market') initPriceChart();
+    if (tab === 'alerts') initWeatherChart();
+  });
+});
+
+// ========== TOAST ==========
+function showToast(message, type = 'info') {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = 'toast show ' + type;
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
+
+// ========== AI ADVISOR ==========
+const aiResponses = {
+  "best rice variety for mid-hills of kavre this season?": "For Kavre mid-hills (approx 1400-1800m), I recommend <strong>Khumal-4</strong> or <strong>Hardinath-1</strong> for this season. Both have good resistance to blast and perform well under moderate rainfall. Transplant by mid-Ashad for best results. Expected yield: 4.0-4.5 t/ha with proper management.",
+  "my tomato leaves have yellow spots. what should i do?": "Yellow spots on tomato leaves often indicate <strong>Early Blight</strong> or nutrient deficiency (especially magnesium). 1) Remove affected lower leaves. 2) Apply neem oil or copper-based fungicide if fungal. 3) Ensure good air circulation. 4) Foliar spray of magnesium sulfate can help if deficiency. Upload a photo next time for more precise diagnosis.",
+  "when should i apply urea for maize in chitwan?": "For hybrid maize in Chitwan: Apply <strong>1/3 urea at sowing</strong>, <strong>1/3 at knee-high stage</strong> (25-30 DAS), and <strong>1/3 at tasseling</strong>. Total recommended: 120-150 kg/ha depending on soil test. Avoid application just before heavy rain to prevent leaching.",
+  "current potato price in kalimati and forecast?": "Today's Kalimati wholesale potato (local red): <strong>₹ 42-48 /kg</strong>. 7-day trend is slightly upward due to delayed arrivals from some districts. Forecast for next 10 days: stable to +5% if rain continues in production areas. Good time to plan harvest if your crop is ready."
+};
+
+function getAIResponse(query) {
+  const q = query.toLowerCase().trim();
+  for (const key in aiResponses) {
+    if (q.includes(key.split(' ')[0]) || q.includes(key.substring(0, 15))) {
+      return aiResponses[key];
+    }
+  }
+  // Generic intelligent fallback
+  if (q.includes('rice') || q.includes('धान')) {
+    return "For rice-related queries in Nepal, key factors are altitude, variety (Khumal series for hills, Hardinath for terai), transplanting window (Ashad-Shrawan), and water management. Tell me your district and I can give more specific advice.";
+  }
+  if (q.includes('pest') || q.includes('कीरा') || q.includes('रोग')) {
+    return "Pest and disease management starts with regular scouting. For most vegetable crops in Nepal, neem-based solutions and cultural practices (crop rotation, resistant varieties) are first line. Describe the symptoms or crop for targeted advice.";
+  }
+  if (q.includes('price') || q.includes('मूल्य') || q.includes('बजार')) {
+    return "I can pull current mandi prices. Which crop and which market (Kalimati, Pokhara, Biratnagar, etc.) are you interested in? I also provide 7-day trend analysis.";
+  }
+  return "Thank you for your question. As a demo, I have knowledge on major Nepali crops (rice, maize, potato, tomato, vegetables), climate risks, and market trends. Please try one of the suggested prompts or ask about a specific crop and location for the best response.";
+}
+
+function addMessage(text, isUser = false) {
+  const container = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'message ' + (isUser ? 'user' : 'bot');
+  div.innerHTML = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendAIMessage() {
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  addMessage(text, true);
+  input.value = '';
+  
+  // Typing indicator
+  const container = document.getElementById('aiMessages');
+  const typing = document.createElement('div');
+  typing.className = 'message bot';
+  typing.id = 'typing';
+  typing.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+  container.appendChild(typing);
+  container.scrollTop = container.scrollHeight;
+  
+  setTimeout(() => {
+    document.getElementById('typing')?.remove();
+    const response = getAIResponse(text);
+    addMessage(response, false);
+  }, 900 + Math.random() * 800);
+}
+
+function quickAsk(text) {
+  document.getElementById('aiInput').value = text;
+  sendAIMessage();
+}
+
+document.getElementById('aiInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') sendAIMessage();
+});
+
+// ========== MARKET DATA ==========
+const marketData = [
+  { crop: "Rice (Coarse)", kalimati: 38, pokhara: 36, biratnagar: 35, change: 1.2, trend: "up" },
+  { crop: "Rice (Fine/Basmati)", kalimati: 72, pokhara: 70, biratnagar: 68, change: -0.8, trend: "down" },
+  { crop: "Potato (Local)", kalimati: 45, pokhara: 42, biratnagar: 40, change: 3.5, trend: "up" },
+  { crop: "Tomato", kalimati: 58, pokhara: 55, biratnagar: 52, change: 8.2, trend: "up" },
+  { crop: "Onion", kalimati: 48, pokhara: 46, biratnagar: 44, change: -2.1, trend: "down" },
+  { crop: "Cauliflower", kalimati: 32, pokhara: 30, biratnagar: 28, change: -5.4, trend: "down" },
+  { crop: "Ginger", kalimati: 95, pokhara: 92, biratnagar: 90, change: 4.0, trend: "up" },
+  { crop: "Maize", kalimati: 28, pokhara: 27, biratnagar: 26, change: 0.5, trend: "up" },
+];
+
+function renderMarketTable() {
+  const tbody = document.getElementById('marketBody');
+  tbody.innerHTML = marketData.map(row => `
+    <tr>
+      <td><strong>${row.crop}</strong></td>
+      <td>₹ ${row.kalimati}</td>
+      <td>₹ ${row.pokhara}</td>
+      <td>₹ ${row.biratnagar}</td>
+      <td class="${row.change >= 0 ? 'price-up' : 'price-down'}">${row.change >= 0 ? '+' : ''}${row.change}%</td>
+      <td>${row.trend === 'up' ? '📈 Rising' : '📉 Soft'}</td>
+    </tr>
+  `).join('');
+}
+
+renderMarketTable();
+
+// ========== LOAN CALCULATOR ==========
+function calculateLoan() {
+  const amount = parseFloat(document.getElementById('loanAmount').value) || 80000;
+  const tenure = parseInt(document.getElementById('loanTenure').value) || 12;
+  const rate = 0.145; // 14.5% annual
+  
+  const monthlyRate = rate / 12;
+  const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, tenure) / (Math.pow(1 + monthlyRate, tenure) - 1);
+  
+  document.getElementById('emiValue').textContent = '₹ ' + Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('loanNote').textContent = `Interest ~14.5% p.a. • Total payable ₹ ${Math.round(emi * tenure).toLocaleString('en-IN')} • Based on credit score 782`;
+  showToast('EMI calculated successfully', 'success');
+}
+
+// ========== CHARTS ==========
+let yieldChartInstance = null;
+let priceChartInstance = null;
+let weatherChartInstance = null;
+
+function initYieldChart() {
+  const ctx = document.getElementById('yieldChart');
+  if (!ctx) return;
+  if (yieldChartInstance) yieldChartInstance.destroy();
+  
+  yieldChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['2021', '2022', '2023', '2024', '2025', '2026F'],
+      datasets: [{
+        label: 'Yield (t/ha)',
+        data: [3.1, 3.4, 3.6, 3.9, 4.05, 4.18],
+        borderColor: '#0d9488',
+        backgroundColor: 'rgba(13, 148, 136, 0.1)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 4,
+        pointBackgroundColor: '#0d9488'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: false, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+function initPriceChart() {
+  const ctx = document.getElementById('priceChart');
+  if (!ctx) return;
+  if (priceChartInstance) priceChartInstance.destroy();
+  
+  priceChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      datasets: [{
+        label: 'Rice ₹/kg',
+        data: [36, 37, 36.5, 38, 37.5, 38.5, 38],
+        backgroundColor: '#0d9488',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: false, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+function initWeatherChart() {
+  const ctx = document.getElementById('weatherChart');
+  if (!ctx) return;
+  if (weatherChartInstance) weatherChartInstance.destroy();
+  
+  weatherChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Today', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      datasets: [
+        {
+          label: 'Rain (mm)',
+          data: [12, 45, 80, 55, 20, 5, 0],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59, 130, 246, 0.15)',
+          fill: true,
+          tension: 0.3,
+          yAxisID: 'y'
+        },
+        {
+          label: 'Max Temp °C',
+          data: [28, 27, 26, 27, 29, 30, 31],
+          borderColor: '#f59e0b',
+          backgroundColor: 'transparent',
+          tension: 0.3,
+          yAxisID: 'y1'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: 'Rain mm' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        y1: { type: 'linear', position: 'right', title: { display: true, text: 'Temp °C' }, grid: { drawOnChartArea: false } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+// Initialize charts on load
+document.addEventListener('DOMContentLoaded', () => {
+  initYieldChart();
+  // Others will init when tab is opened
+});
+
+// ========== SMOOTH ACTIVE NAV ==========
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) {
+      a.classList.add('active');
+    }
+  });
+});
+
+// ========== CONSOLE EASTER EGG ==========
+console.log('%c🌾 KrishiSathi - Built for Build Nepal 2026', 'font-size:18px;font-weight:bold;color:#0d9488;');
+console.log('%cDigital Backbone for Nepal\'s Farmers | Theme: Build for Nepal. Digital Nepal.', 'color:#64748b;');
+console.log('%cThis is a high-fidelity prototype demonstrating the full vision. Ready for real backend integration, SMS gateway, and field pilots.', 'color:#0f766e;');
+</script>
+</body>
+</html>
