@@ -2,7 +2,7 @@
 
 **Digital Backbone for Nepal’s Farmers**
 
-KrishiSathi is a platform designed to help farmers in rural Nepal get real-time agricultural advice, fair market prices, climate alerts, and access to micro-loans — all in one simple place.
+KrishiSathi is a platform designed to help farmers in rural Nepal get real-time agricultural advice, fair market prices, climate alerts, and access to micro-loans  all in one simple place.
 
 ### Problem
 Many farmers in Nepal lack reliable, real-time information about crop guidance, current market (mandi) prices, weather risks, and access to small credit. This leads to lower income and higher risk.
@@ -20,7 +20,7 @@ KrishiSathi provides:
 - Designed to work well even on basic devices
 
 ### Note on Development
-This project was built with significant assistance from AI tools. I came up with the core idea, defined the features, and tested the experience. Most of the code was generated and refined with AI help.
+This project was built with Design assistance from AI tools. I came up with the core idea, defined the features, and tested the experience. part of the code was generated and refined with AI help.
 
 ### Status
 Prototype / Hackathon project
