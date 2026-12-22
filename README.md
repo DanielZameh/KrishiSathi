@@ -21,7 +21,3 @@ All prices, forecasts and scores are sample data. Advice comes from prepared ans
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install or build.
-
-## AI use
-
-I came up with the core idea, defined the features and tested the experience. AI tools helped with the design and generated or assisted with most of the code.
