@@ -1444,7 +1444,6 @@ footer {
       <li><a href="#features" data-i18n="nav_features">Features</a></li>
       <li><a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
       <li><a href="#impact" data-i18n="nav_impact">Impact</a></li>
-      <li><a href="#team" data-i18n="nav_team">Team</a></li>
     </ul>
     <div class="nav-actions">
       <button class="btn-icon" id="themeToggle" title="Toggle theme">🌙</button>
@@ -1503,7 +1502,7 @@ footer {
             </div>
             <div class="preview-card">
               <h4 data-i18n="preview_price">Market Price</h4>
-              <div class="val">₹ 48/kg</div>
+              <div class="val">Rs 48/kg</div>
             </div>
             <div class="preview-card">
               <h4 data-i18n="preview_risk">Climate Risk</h4>
@@ -1740,7 +1739,7 @@ footer {
     <div class="section-header">
       <div class="section-badge" data-i18n="dash_badge">Live Prototype</div>
       <h2 data-i18n="dash_title">Experience the Farmer Dashboard</h2>
-      <p data-i18n="dash_desc">Fully interactive demo. Switch tabs, ask the AI, calculate loans, explore market prices — this is what a farmer in Kavre or Chitwan would see.</p>
+      <p data-i18n="dash_desc">Interactive demo with sample data. Switch tabs, ask the AI, calculate loans, explore market prices — this is what a farmer in Kavre or Chitwan would see.</p>
     </div>
 
     <div class="dashboard-tabs">
@@ -1766,8 +1765,8 @@ footer {
           <div class="dash-card-header">
             <h4 data-i18n="d_income">Est. Net Income</h4>
           </div>
-          <div class="dash-value">₹ 1.85L</div>
-          <div class="dash-change up">↑ ₹24k with better timing</div>
+          <div class="dash-value">Rs 1.85L</div>
+          <div class="dash-change up">↑ Rs 24k with better timing</div>
         </div>
         <div class="dash-card col-3">
           <div class="dash-card-header">
@@ -1781,7 +1780,7 @@ footer {
             <h4 data-i18n="d_score">Credit Score</h4>
           </div>
           <div class="dash-value" style="color:var(--success);">782</div>
-          <div class="dash-change up">Eligible for ₹1.2L loan</div>
+          <div class="dash-change up">Eligible for Rs 1.2L loan</div>
         </div>
 
         <div class="dash-card col-8">
@@ -1877,7 +1876,7 @@ footer {
         <div class="dash-card col-12">
           <div class="dash-card-header">
             <h4 data-i18n="market_title">Today's Wholesale Prices (Major Mandis)</h4>
-            <span style="font-size:0.8rem;color:var(--text-muted);" id="marketUpdateTime">Updated 07:40 AM NPT</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);" id="marketUpdateTime">Sample data</span>
           </div>
           <div style="overflow-x:auto;">
             <table class="market-table">
@@ -1899,7 +1898,7 @@ footer {
         </div>
         <div class="dash-card col-6">
           <div class="dash-card-header">
-            <h4 data-i18n="price_chart_title">Rice Price Trend (₹/kg)</h4>
+            <h4 data-i18n="price_chart_title">Rice Price Trend (Rs /kg)</h4>
           </div>
           <div class="chart-container">
             <canvas id="priceChart"></canvas>
@@ -1978,7 +1977,7 @@ footer {
             <button class="btn btn-primary" onclick="calculateLoan()" data-i18n="loan_calc">Calculate EMI</button>
             <div class="calc-result" id="loanResult">
               <div class="label" data-i18n="loan_emi">Estimated Monthly EMI</div>
-              <div class="amount" id="emiValue">₹ 7,420</div>
+              <div class="amount" id="emiValue">Rs 7,420</div>
               <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;" id="loanNote">
                 Interest ~14.5% p.a. • Based on your credit score 782
               </div>
@@ -2126,7 +2125,7 @@ footer {
     <div class="section-header">
       <div class="section-badge" data-i18n="impact_badge">Projected Impact</div>
       <h2 data-i18n="impact_title">Measuring What Matters for Nepal</h2>
-      <p data-i18n="impact_desc">We design for scale and sustainability from day one. These are conservative projections based on similar platforms in South Asia and local pilot assumptions.</p>
+      <p data-i18n="impact_desc">We design for scale and sustainability from day one. These are targets for the concept, not measured results.</p>
     </div>
     <div class="impact-grid">
       <div class="impact-card">
@@ -2142,7 +2141,7 @@ footer {
         <div class="impact-label" data-i18n="imp3">Reduction in post-harvest loss</div>
       </div>
       <div class="impact-card">
-        <div class="impact-value">₹180Cr+</div>
+        <div class="impact-value">Rs 180Cr+</div>
         <div class="impact-label" data-i18n="imp4">Additional farmer income unlocked</div>
       </div>
     </div>
@@ -2160,41 +2159,7 @@ footer {
 </section>
 
 <!-- TEAM -->
-<section class="features" id="team">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-badge">The Team</div>
-      <h2>Built by Youth for Nepal's Future</h2>
-      <p>Multidisciplinary student team passionate about technology that creates real impact in rural communities.</p>
-    </div>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-avatar">A</div>
-        <h4>Team Lead</h4>
-        <div class="team-role">Product & Strategy</div>
-        <p>Vision, problem research, stakeholder mapping and overall product direction.</p>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">B</div>
-        <h4>Full-Stack Engineer</h4>
-        <div class="team-role">Architecture & Frontend</div>
-        <p>Platform architecture, interactive dashboard, PWA capabilities and UI systems.</p>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">C</div>
-        <h4>AI / Data</h4>
-        <div class="team-role">Intelligence Layer</div>
-        <p>Crop models, recommendation engine, risk scoring and data pipelines.</p>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">D</div>
-        <h4>Design & Research</h4>
-        <div class="team-role">UX & Field Insights</div>
-        <p>User research with farmers, low-literacy design and Nepali language experience.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- TECH STACK -->
 <section>
@@ -2408,7 +2373,7 @@ const aiResponses = {
   "best rice variety for mid-hills of kavre this season?": "For Kavre mid-hills (approx 1400-1800m), I recommend <strong>Khumal-4</strong> or <strong>Hardinath-1</strong> for this season. Both have good resistance to blast and perform well under moderate rainfall. Transplant by mid-Ashad for best results. Expected yield: 4.0-4.5 t/ha with proper management.",
   "my tomato leaves have yellow spots. what should i do?": "Yellow spots on tomato leaves often indicate <strong>Early Blight</strong> or nutrient deficiency (especially magnesium). 1) Remove affected lower leaves. 2) Apply neem oil or copper-based fungicide if fungal. 3) Ensure good air circulation. 4) Foliar spray of magnesium sulfate can help if deficiency. Upload a photo next time for more precise diagnosis.",
   "when should i apply urea for maize in chitwan?": "For hybrid maize in Chitwan: Apply <strong>1/3 urea at sowing</strong>, <strong>1/3 at knee-high stage</strong> (25-30 DAS), and <strong>1/3 at tasseling</strong>. Total recommended: 120-150 kg/ha depending on soil test. Avoid application just before heavy rain to prevent leaching.",
-  "current potato price in kalimati and forecast?": "Today's Kalimati wholesale potato (local red): <strong>₹ 42-48 /kg</strong>. 7-day trend is slightly upward due to delayed arrivals from some districts. Forecast for next 10 days: stable to +5% if rain continues in production areas. Good time to plan harvest if your crop is ready."
+  "current potato price in kalimati and forecast?": "Today's Kalimati wholesale potato (local red): <strong>Rs 42-48 /kg</strong>. 7-day trend is slightly upward due to delayed arrivals from some districts. Forecast for next 10 days: stable to +5% if rain continues in production areas. Good time to plan harvest if your crop is ready."
 };
 
 function getAIResponse(query) {
@@ -2490,9 +2455,9 @@ function renderMarketTable() {
   tbody.innerHTML = marketData.map(row => `
     <tr>
       <td><strong>${row.crop}</strong></td>
-      <td>₹ ${row.kalimati}</td>
-      <td>₹ ${row.pokhara}</td>
-      <td>₹ ${row.biratnagar}</td>
+      <td>Rs ${row.kalimati}</td>
+      <td>Rs ${row.pokhara}</td>
+      <td>Rs ${row.biratnagar}</td>
       <td class="${row.change >= 0 ? 'price-up' : 'price-down'}">${row.change >= 0 ? '+' : ''}${row.change}%</td>
       <td>${row.trend === 'up' ? '📈 Rising' : '📉 Soft'}</td>
     </tr>
@@ -2510,8 +2475,8 @@ function calculateLoan() {
   const monthlyRate = rate / 12;
   const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, tenure) / (Math.pow(1 + monthlyRate, tenure) - 1);
   
-  document.getElementById('emiValue').textContent = '₹ ' + Math.round(emi).toLocaleString('en-IN');
-  document.getElementById('loanNote').textContent = `Interest ~14.5% p.a. • Total payable ₹ ${Math.round(emi * tenure).toLocaleString('en-IN')} • Based on credit score 782`;
+  document.getElementById('emiValue').textContent = 'Rs ' + Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('loanNote').textContent = `Interest ~14.5% p.a. • Total payable Rs ${Math.round(emi * tenure).toLocaleString('en-IN')} • Based on credit score 782`;
   showToast('EMI calculated successfully', 'success');
 }
 
@@ -2562,7 +2527,7 @@ function initPriceChart() {
     data: {
       labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       datasets: [{
-        label: 'Rice ₹/kg',
+        label: 'Rice Rs /kg',
         data: [36, 37, 36.5, 38, 37.5, 38.5, 38],
         backgroundColor: '#0d9488',
         borderRadius: 6
